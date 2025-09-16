@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loja Minecraft - VIP Packs</title>
+    <style>
+      /* Reset e estilos base */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: url('https://uploads.onecompiler.io/43u6y3sr6/43u9uzbzh/wmremove-transformed%20mine.png') no-repeat center center fixed;
+        background-size: cover;
+        color: #f0f0f0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+
+      /* Overlay para melhorar a leitura do texto no background */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: -1;
+      }
+
+      /* HEADER - Melhorias para mobile */
+      header {
+        background: rgba(0, 0, 0, 0.85);
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 15px;
+        position: relative;
+        z-index: 10;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+        min-width: 0; /* Permite que o conteúdo encolha */
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 15px;
+      }
+
+      header img.logo {
+        height: 50px;
+        width: auto;
+        border-radius: 8px;
+        box-shadow: 0 0 8px #000;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #ffcc00;
+        text-shadow: 1px 1px 3px #000;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      nav {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      nav a {
+        color: #ffcc00;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1rem;
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: background-color 0.3s ease;
+      }
+
+      nav a:hover {
+        background-color: #4caf50;
+        color: #fff;
+      }
+
+      /* Hero Section - Simplificada */
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 60px 20px;
+        margin: 20px 15px;
+        border-radius: 15px;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2)),
+                    url('https://uploads.onecompiler.io/43u6y3sr6/43uuzy36y/chunky_small.webp') center/cover no-repeat;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        border: 2px solid #ffcc00;
+        min-height: 200px;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 100%;
+      }
+
+      .hero h2 {
+        font-size: 2.5rem;
+        color: #ffcc00;
+        margin-bottom: 0;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+      }
+
+      /* Container principal */
+      main.container {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 15px;
+        width: 100%;
+      }
+
+      /* Grid de produtos responsiva */
+      .products-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.95);
+        color: #333;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        padding: 20px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+
+      .card h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: #4caf50;
+      }
+
+      .material-icon {
+        width: 35px;
+        height: 35px;
+        image-rendering: pixelated;
+      }
+
+      .price {
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: #388e3c;
+        margin-bottom: 15px;
+      }
+
+      .benefits {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 15px 0;
+        text-align: left;
+        font-size: 0.95rem;
+        color: #444;
+        flex-grow: 1;
+      }
+
+      .benefits li {
+        margin: 6px 0;
+        padding-left: 25px;
+        position: relative;
+      }
+
+      .benefits li::before {
+        content: '✅';
+        position: absolute;
+        left: 0;
+        color: #4caf50;
+      }
+
+      .benefits li:nth-child(4):before {
+        content: '❌';
+        color: #d32f2f;
+      }
+
+      .action-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .cart-button, .details-button {
+        padding: 12px;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        min-height: 44px; /* Altura mínima para toque */
+      }
+
+      .cart-button {
+        background-color: #4caf50;
+        color: white;
+        font-size: 1rem;
+        box-shadow: 0 4px 10px rgba(76, 175, 80, 0.5);
+      }
+
+      .cart-button:hover {
+        background-color: #388e3c;
+      }
+
+      .details-button {
+        background-color: #2196f3;
+        color: white;
+        font-size: 0.95rem;
+        box-shadow: 0 3px 8px rgba(33, 150, 243, 0.4);
+      }
+
+      .details-button:hover {
+        background-color: #0b7dda;
+      }
+
+      /* Título da seção */
+      .section-title {
+        width: 100%;
+        text-align: center;
+        margin: 25px 0 15px;
+        color: #ffcc00;
+        font-size: 1.8rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        padding: 0 15px;
+      }
+
+      /* Footer */
+      footer {
+        background-color: rgba(0, 0, 0, 0.85);
+        color: #ccc;
+        text-align: center;
+        padding: 15px 10px;
+        font-size: 0.85rem;
+      }
+
+      /* Ícone do carrinho */
+      .cart-icon-container {
+        position: relative;
+      }
+
+      .cart-icon {
+        width: 36px;
+        height: 36px;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+        color: #ffcc00;
+      }
+
+      .cart-icon:hover {
+        transform: scale(1.1);
+        color: #4caf50;
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: #f44336;
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 11px;
+        font-weight: bold;
+      }
+
+      /* Menu Mobile - Novo design */
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: space-around;
+        width: 30px;
+        height: 25px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        z-index: 1001;
+      }
+
+      .menu-toggle span {
+        width: 100%;
+        height: 3px;
+        background-color: #ffcc00;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+      }
+
+      .overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 998;
+      }
+
+      /* Modal para mobile */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .modal-content {
+        background-color: #fff;
+        color: #333;
+        border-radius: 12px;
+        padding: 25px;
+        width: 100%;
+        max-width: 500px;
+        max-height: 80vh;
+        overflow-y: auto;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        position: relative;
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 28px;
+        font-weight: bold;
+        color: #aaa;
+        cursor: pointer;
+        transition: color 0.3s;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .close-modal:hover {
+        color: #333;
+      }
+
+      .modal-title {
+        color: #333;
+        margin-top: 0;
+        margin-bottom: 20px;
+        text-align: center;
+        font-size: 1.8rem;
+      }
+
+      /* -------------------------
+         Checkout full-screen overlay (carrinho em tela cheia)
+         ------------------------- */
+      .checkout-overlay {
+        display:none;
+        position:fixed;
+        inset:0;
+        z-index:2000;
+        background: rgba(0,0,0,0.85);
+        justify-content:center;
+        align-items:flex-start;
+        padding:30px;
+        overflow:auto;
+      }
+
+      .checkout-panel {
+        width:100%;
+        max-width:1100px;
+        background: rgba(255,255,255,0.98);
+        color:#333;
+        border-radius:14px;
+        padding:20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+        margin-top:20px;
+      }
+
+      .checkout-header {
+        display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px;
+      }
+      .checkout-title { color:#4caf50; margin:0; font-size:1.6rem; }
+      .close-checkout {
+        background:#f44336; color:#fff; border:none; padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:700;
+      }
+      .close-checkout:hover { background:#d32f2f; }
+
+      .checkout-body {
+        display:grid;
+        grid-template-columns: 1fr 360px;
+        gap:20px;
+      }
+
+      /* Left: steps and items */
+      .checkout-steps {
+        margin-bottom:20px;
+        display:flex;
+        justify-content: space-between;
+        align-items:center;
+        position:relative;
+        padding: 0 20px;
+      }
+      .checkout-steps::before {
+        content:'';
+        position:absolute;
+        top:20px;
+        left:50px;
+        right:50px;
+        height:6px;
+        background:#e0e0e0;
+        border-radius:6px;
+        z-index:1;
+      }
+      .progress-bar {
+        position:absolute;
+        top:20px;
+        left:50px;
+        height:6px;
+        background:#4caf50;
+        z-index:2;
+        width:0%;
+        border-radius:6px;
+        transition:width .4s ease-in-out;
+      }
+      .step {
+        position:relative;
+        z-index:3;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:6px;
+        flex: 1;
+      }
+      .step-number {
+        width:40px;
+        height:40px;
+        border-radius:50%;
+        background:#e0e0e0;
+        color:#999;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-weight:700;
+        border:4px solid #f8f9fa;
+        transition: all 0.3s ease;
+      }
+      .step.active .step-number, .step.completed .step-number {
+        background:#4caf50;
+        color:#fff;
+        box-shadow:0 0 12px rgba(76,175,80,0.4);
+      }
+      .step.completed .step-number::after {
+        content: "✓";
+        font-size: 1.2rem;
+      }
+      .step-text {
+        font-size:.85rem;
+        color:#666;
+        font-weight:600;
+        text-align: center;
+        margin-top: 5px;
+      }
+      .step.active .step-text { color:#4caf50; font-weight: 700; }
+      .step.completed .step-text { color:#4caf50; }
+
+      .checkout-items-container { background:#f8f9fa; border-radius:12px; padding:14px; box-shadow:0 6px 15px rgba(0,0,0,0.05); }
+      .checkout-items-header { display:flex; justify-content:space-between; padding-bottom:10px; border-bottom:2px solid #dee2e6; margin-bottom:12px; font-weight:600; color:#2c3e50; }
+      .checkout-item { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px; border-bottom:1px solid #e9ecef; }
+      .checkout-item:last-child { border-bottom:none; }
+      .item-info { display:flex; align-items:center; gap:12px; min-width:0; flex:1; }
+      .item-icon { width:44px; height:44px; image-rendering:pixelated; flex:0 0 44px; object-fit: contain; }
+      .item-name { font-weight:600; color:#2c3e50; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .item-price { font-weight:700; color:#388e3c; text-align:right; min-width:88px; }
+      .remove-item-button { background:#ff4757; color:#fff; border:none; padding:8px 10px; border-radius:8px; cursor:pointer; }
+
+      /* Right: summary */
+      .checkout-summary {
+        background:#f8f9fa; border-radius:12px; padding:16px; box-shadow:0 6px 15px rgba(0,0,0,0.05);
+        display:flex; flex-direction:column; gap:12px;
+      }
+      .summary-card { background:#fff; border-radius:10px; padding:12px; }
+      .summary-card h3 { margin:0 0 8px; color:#2c3e50; font-size:1rem; border-bottom:2px solid #4caf50; padding-bottom:8px; display:flex; align-items:center; gap:8px; }
+      .summary-item { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px dashed #e6e6e6; }
+      .summary-item:last-child { border-bottom:none; }
+      .summary-total { display:flex; justify-content:space-between; margin-top:10px; padding-top:10px; border-top:3px solid #4caf50; font-weight:700; font-size:1.1rem; color:#2c3e50; }
+      .total-amount { color:#388e3c; font-size:1.2rem; }
+
+      .payment-info { background:linear-gradient(135deg,#e8f5e9 0%,#c8e6c9 100%); color:#1b5e20; padding:12px; border-radius:10px; border:2px solid #a5d6a7; }
+      .payment-details { background:#fff; padding:10px; border-radius:8px; margin-bottom:8px; }
+      .detail-row { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #e8f5e9; }
+      .instructions-list { margin:0; padding-left:18px; color:#2e7d32; }
+
+      .receipt-upload { margin-top:8px; background:#fff; padding:12px; border-radius:8px; }
+      .upload-area { border:2px dashed #4caf50; border-radius:8px; padding:12px; text-align:center; cursor:pointer; background:#f1f8e9; }
+      .upload-area.dragover { background:#c8e6c9; border-color:#2e7d32; }
+      .file-preview { max-width:180px; max-height:160px; margin-top:8px; border-radius:6px; display:block; }
+
+      .discord-button { width:100%; padding:10px; border-radius:10px; background:linear-gradient(135deg,#5865F2,#4752c4); color:#fff; border:none; font-weight:700; cursor:pointer; }
+      .discord-button:disabled { opacity:.6; cursor:not-allowed; }
+
+      .simulate-payment { margin:12px 0; text-align:center; }
+      .simulate-btn { padding:10px 12px; border-radius:10px; border:none; background:#2196f3; color:#fff; font-weight:700; cursor:pointer; }
+
+      .navigation-buttons { display:flex; gap:12px; justify-content:space-between; margin-top:10px; }
+      .btn { padding:10px 14px; border-radius:10px; border:none; font-weight:700; cursor:pointer; }
+      .btn-prev { background:#f1f1f1; color:#333; }
+      .btn-next { background:#4caf50; color:#fff; }
+
+      .success-message { display:none; background:#4caf50; color:#fff; padding:10px; border-radius:8px; text-align:center; }
+
+      /* Added / empty small modals */
+      .added-to-cart-modal, .empty-cart-modal {
+        display:none;
+        position:fixed; inset:0; z-index:2100; justify-content:center; align-items:center; background:rgba(0,0,0,0.7);
+      }
+      .added-to-cart-content, .empty-cart-content {
+        background:#fff; color:#333; padding:18px; border-radius:12px; max-width:420px; text-align:center;
+      }
+
+      .ok-button {
+        padding: 12px 30px;
+        background-color: #4caf50;
+        color: white;
+        font-size: 1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        margin-top: 20px;
+        box-shadow: 0 4px 10px rgba(76, 175, 80, 0.4);
+        min-height: 44px;
+      }
+
+      .ok-button:hover {
+        background-color: #388e3c;
+        transform: translateY(-2px);
+      }
+
+      /* Media Queries para responsividade */
+      @media (max-width: 1024px) {
+        .checkout-body { grid-template-columns: 1fr 320px; }
+      }
+     
+      @media (max-width: 800px) {
+        .checkout-body { grid-template-columns: 1fr; }
+        .checkout-overlay { align-items:flex-start; padding:18px; }
+        .checkout-panel { max-width:760px; }
+        .checkout-steps::before {
+          left: 40px;
+          right: 40px;
+        }
+        .progress-bar {
+          left: 40px;
+        }
+      }
+     
+      @media (max-width: 768px) {
+        header {
+          padding: 12px 15px;
+          flex-wrap: nowrap;
+        }
+       
+        .header-left {
+          flex: 1;
+        }
+       
+        header h1 {
+          font-size: 1.2rem;
+        }
+       
+        header img.logo {
+          height: 40px;
+        }
+       
+        nav {
+          position: fixed;
+          top: 0;
+          right: -100%;
+          height: 100vh;
+          width: 75%;
+          max-width: 300px;
+          background: rgba(0, 0, 0, 0.95);
+          flex-direction: column;
+          justify-content: flex-start;
+          padding-top: 80px;
+          gap: 0;
+          transition: right 0.3s ease;
+          z-index: 1000;
+        }
+       
+        nav.active {
+          right: 0;
+        }
+       
+        nav a {
+          width: 100%;
+          text-align: center;
+          padding: 15px;
+          font-size: 1.1rem;
+          border-radius: 0;
+          border-bottom: 1px solid rgba(255, 204, 0, 0.1);
+        }
+       
+        .menu-toggle {
+          display: flex;
+        }
+       
+        .menu-toggle.active span:nth-child(1) {
+          transform: rotate(45deg) translate(5px, 5px);
+        }
+       
+        .menu-toggle.active span:nth-child(2) {
+          opacity: 0;
+        }
+       
+        .menu-toggle.active span:nth-child(3) {
+          transform: rotate(-45deg) translate(7px, -6px);
+        }
+       
+        .hero {
+          padding: 40px 15px;
+          margin: 15px;
+        }
+       
+        .hero h2 {
+          font-size: 2rem;
+        }
+       
+        .products-container {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+       
+        .card {
+          padding: 15px;
+        }
+       
+        .section-title {
+          font-size: 1.6rem;
+          margin: 20px 0 10px;
+        }
+       
+        .cart-icon {
+          width: 32px;
+          height: 32px;
+        }
+       
+        .checkout-steps::before {
+          left: 30px;
+          right: 30px;
+        }
+        .progress-bar {
+          left: 30px;
+        }
+        .step-text {
+          font-size: 0.75rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        header h1 {
+          font-size: 1.1rem;
+        }
+       
+        .hero h2 {
+          font-size: 1.8rem;
+        }
+       
+        .card h2 {
+          font-size: 1.4rem;
+        }
+       
+        .price {
+          font-size: 1.5rem;
+        }
+       
+        .material-icon {
+          width: 30px;
+          height: 30px;
+        }
+       
+        .section-title {
+          font-size: 1.5rem;
+        }
+       
+        .modal-content {
+          padding: 20px;
+        }
+       
+        .modal-title {
+          font-size: 1.5rem;
+        }
+       
+        .added-to-cart-content, .empty-cart-content {
+          padding: 20px;
+        }
+       
+        footer {
+          padding: 15px 10px;
+          font-size: 0.8rem;
+        }
+      }
+
+      /* Estilos para orientação paisagem em mobile */
+      @media (max-height: 500px) and (orientation: landscape) {
+        .hero {
+          padding: 30px 15px;
+        }
+       
+        .hero h2 {
+          font-size: 1.8rem;
+        }
+       
+        nav {
+          padding-top: 60px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="overlay" id="overlay"></div>
+    <header>
+      <div class="header-left">
+        <img
+          src="https://uploads.onecompiler.io/43u6y3sr6/43u9uzbzh/Logo%20servidor%20minecraft%20melhor.png"
+          alt="Logo do Servidor Minecraft"
+          class="logo"
+        />
+        <h1>Loja Oficial - Rede Lendária</h1>
+      </div>
+
+      <div class="header-right">
+        <nav id="mainNav">
+          <a href="#produtos">Produtos</a>
+          <a href="#">Mapa Online</a>
+          <a href="#" id="wiki-button">Wiki</a>
+          <a href="https://discord.gg/FsKUcQWQ" target="_blank">Suporte</a>
+        </nav>
+
+        <div class="cart-icon-container">
+          <svg class="cart-icon" viewBox="0 0 24 24" onclick="openCheckout()">
+            <path
+              fill="currentColor"
+              d="M17,18A2,2 0 0,1 19,20A2,2 0 0,1 17,22C15.89,22 15,21.1 15,20C15,18.89 15.89,18 17,18M1,2H4.27L5.21,4H20A1,1 0 0,1 21,5C21,5.17 20.95,5.34 20.88,5.5L17.3,11.97C16.96,12.58 16.3,13 15.55,13H8.1L7.2,14.63L7.17,14.75A0.25,0.25 0 0,0 7.42,15H19V17H7A2,2 0 0,1 5,15C5,14.65 5.09,14.32 5.24,14.04L6.6,11.59L3,4H1V2M7,18A2,2 0 0,1 9,20A2,2 0 0,1 7,22C5.89,22 5,21.1 5,20C5,18.89 5.89,18 7,18M16,11L18.78,6H6.14L8.5,11H16Z"
+            />
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Página Inicial - Hero Section Simplificada -->
+    <section class="hero">
+      <div class="hero-content">
+        <h2>Bem-vindo!</h2>
+      </div>
+    </section>
+
+    <!-- Seção de Produtos -->
+    <h2 class="section-title" id="produtos">Pacotes VIP</h2>
+    <main class="container" id="main-content">
+      <div class="products-container">
+        <!-- VIP IRON -->
+        <div class="card">
+          <div class="card-header">
+            <h2>VIP Iron</h2>
+            <img
+              src="https://uploads.onecompiler.io/43u6y3sr6/43udm7xq9/SkyBlock_items_enchanted_iron_ingot.gif"
+              alt="Bloco de Ferro"
+              class="material-icon"
+            />
+          </div>
+          <p class="price">R$ 9,99</p>
+
+          <div class="action-buttons">
+            <button class="cart-button" onclick="addToCart('VIP Iron', 9.99, 'https://uploads.onecompiler.io/43u6y3sr6/43udm7xq9/SkyBlock_items_enchanted_iron_ingot.gif')">
+              Adicionar ao Carrinho
+            </button>
+            <button class="details-button" onclick="showDetails('iron')">
+              Detalhes do VIP
+            </button>
+          </div>
+        </div>
+
+        <!-- VIP GOLD (VALOR ALTERADO: 19,99 → 21,99) -->
+        <div class="card">
+          <div class="card-header">
+            <h2>VIP Gold</h2>
+            <img
+              src="https://uploads.onecompiler.io/43u6y3sr6/43ud868ze/Gold_Brick.webp"
+              alt="Bloco de Ouro"
+              class="material-icon"
+            />
+          </div>
+          <p class="price">R$ 21,99</p>
+
+          <div class="action-buttons">
+            <button class="cart-button" onclick="addToCart('VIP Gold', 21.99, 'https://uploads.onecompiler.io/43u6y3sr6/43ud868ze/Gold_Brick.webp')">
+              Adicionar ao Carrinho
+            </button>
+            <button class="details-button" onclick="showDetails('gold')">
+              Detalhes do VIP
+            </button>
+          </div>
+        </div>
+
+        <!-- VIP DIAMOND (VALOR ALTERADO: 29,99 → 31,99) -->
+        <div class="card">
+          <div class="card-header">
+            <h2>VIP Diamond</h2>
+            <img
+              src="https://uploads.onecompiler.io/43u6y3sr6/43ud7rr2s/minecraft-diamante.gif"
+              alt="Bloco de Diamante"
+              class="material-icon"
+            />
+          </div>
+          <p class="price">R$ 31,99</p>
+
+          <div class="action-buttons">
+            <button class="cart-button" onclick="addToCart('VIP Diamond', 31.99, 'https://uploads.onecompiler.io/43u6y3sr6/43ud7rr2s/minecraft-diamante.gif')">
+              Adicionar ao Carrinho
+            </button>
+            <button class="details-button" onclick="showDetails('diamond')">
+              Detalhes do VIP
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Título da seção Fly -->
+      <h2 class="section-title">Pacotes Fly</h2>
+      <div class="products-container">
+        <!-- FLY 3 DIAS -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Fly 3 Dias</h2>
+            <img
+              src="https://uploads.onecompiler.io/43u6y3sr6/43ug8m72j/SkyBlock_items_enchanted_feather.gif"
+              alt="Pena"
+              class="material-icon"
+            />
+          </div>
+          <p class="price">R$ 3,50</p>
+
+          <div class="action-buttons">
+            <button class="cart-button" onclick="addToCart('Fly 3 Dias', 3.50, 'https://uploads.onecompiler.io/43u6y3sr6/43ug8m72j/SkyBlock_items_enchanted_feather.gif')">
+              Adicionar ao Carrinho
+            </button>
+            <button class="details-button" onclick="showFlyDetails('3dias')">
+              Detalhes do Fly
+            </button>
+          </div>
+        </div>
+
+        <!-- FLY 1 SEMANA -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Fly 1 Semana</h2>
+            <img
+              src="https://uploads.onecompiler.io/43u6y3sr6/43ug8m72j/SkyBlock_items_enchanted_feather.gif"
+              alt="Pena"
+              class="material-icon"
+            />
+          </div>
+          <p class="price">R$ 11,99</p>
+
+          <div class="action-buttons">
+            <button
+              class="cart-button"
+              onclick="addToCart('Fly 1 Semana', 11.99, 'https://uploads.onecompiler.io/43u6y3sr6/43ug8m72j/SkyBlock_items_enchanted_feather.gif')"
+            >
+              Adicionar ao Carrinho
+            </button>
+            <button class="details-button" onclick="showFlyDetails('1semana')">
+              Detalhes do Fly
+            </button>
+          </div>
+        </div>
+
+        <!-- FLY 1 MÊS -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Fly 1 Mês</h2>
+            <img
+              src="https://uploads.onecompiler.io/43u6y3sr6/43ug8m72j/SkyBlock_items_enchanted_feather.gif"
+              alt="Pena"
+              class="material-icon"
+            />
+          </div>
+          <p class="price">R$ 24,99</p>
+
+          <div class="action-buttons">
+            <button class="cart-button" onclick="addToCart('Fly 1 Mês', 24.99, 'https://uploads.onecompiler.io/43u6y3sr6/43ug8m72j/SkyBlock_items_enchanted_feather.gif')">
+              Adicionar ao Carrinho
+            </button>
+            <button class="details-button" onclick="showFlyDetails('1mes')">
+              Detalhes do Fly
+            </button>
+          </div>
+        </div>
+
+        <!-- FLY PERMANENTE -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Fly Permanente</h2>
+            <img
+              src="https://uploads.onecompiler.io/43u6y3sr6/43ug8m72j/120px-Fancy_Feather_(inventory)_MCE.webp"
+              alt="Pena"
+              class="material-icon"
+            />
+          </div>
+          <p class="price">R$ 45,99</p>
+
+          <div class="action-buttons">
+            <button
+              class="cart-button"
+              onclick="addToCart('Fly Permanente', 45.99, 'https://uploads.onecompiler.io/43u6y3sr6/43ug8m72j/120px-Fancy_Feather_(inventory)_MCE.webp')"
+            >
+              Adicionar ao Carrinho
+            </button>
+            <button class="details-button" onclick="showFlyDetails('permanente')">
+              Detalhes do Fly
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Título da seção Chaves -->
+      <h2 class="section-title">Pacotes de Chaves</h2>
+      <div class="products-container">
+        <!-- PACOTE GOLDEN E IRON -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Pacote Golden e Iron</h2>
+            <img
+              src="https://static.wikia.nocookie.net/minecraft/images/0/0c/Gold_Key_JE1.png"
+              alt="Chaves"
+              class="material-icon"
+            />
+          </div>
+          <p class="price">R$ 3,50</p>
+          <ul class="benefits">
+            <li>12 chaves Golden</li>
+            <li>20 chaves Iron</li>
+          </ul>
+
+          <div class="action-buttons">
+            <button class="cart-button" onclick="addToCart('Pacote Golden e Iron', 3.50, 'https://static.wikia.nocookie.net/minecraft/images/0/0c/Gold_Key_JE1.png')">
+              Adicionar ao Carrinho
+            </button>
+          </div>
+        </div>
+
+        <!-- PACOTE MÍSTICA E DIAMOND -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Pacote Mística e Diamond</h2>
+            <img
+              src="https://static.wikia.nocookie.net/minecraft/images/5/5a/Diamond_Key_JE1.png"
+              alt="Chaves"
+              class="material-icon"
+            />
+          </div>
+          <p class="price">R$ 7,50</p>
+          <ul class="benefits">
+            <li>4 chaves Mística</li>
+            <li>10 chaves Diamond</li>
+          </ul>
+
+          <div class="action-buttons">
+            <button class="cart-button" onclick="addToCart('Pacote Mística e Diamond', 7.50, 'https://static.wikia.nocookie.net/minecraft/images/5/5a/Diamond_Key_JE1.png')">
+              Adicionar ao Carrinho
+            </button>
+          </div>
+        </div>
+
+        <!-- PACOTE BÁSICO DE CHAVES -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Pacote Básico</h2>
+            <img
+              src="https://uploads.onecompiler.io/43u6y3sr6/43vr87vvw/Crate_key_legendary.webp"
+              alt="Chaves"
+              class="material-icon"
+            />
+          </div>
+          <p class="price">R$ 9,50</p>
+          <ul class="benefits">
+            <li>1 chave Mística</li>
+            <li>3 chaves Diamond</li>
+            <li>6 chaves Golden</li>
+            <li>8 chaves Iron</li>
+          </ul>
+
+          <div class="action-buttons">
+            <button class="cart-button" onclick="addToCart('Pacote Básico de Chaves', 9.50, 'https://uploads.onecompiler.io/43u6y3sr6/43vr87vvw/Crate_key_legendary.webp')">
+              Adicionar ao Carrinho
+            </button>
+          </div>
+        </div>
+
+        <!-- PACOTE COMPLETO DE CHAVES -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Pacote Completo</h2>
+            <img
+              src="https://uploads.onecompiler.io/43u6y3sr6/43vr87vvw/Shimmering_Key.png"
+              alt="Chaves"
+              class="material-icon"
+            />
+          </div>
+          <p class="price">R$ 16,50</p>
+          <ul class="benefits">
+            <li>3 chaves Mística</li>
+            <li>6 chaves Diamond</li>
+            <li>10 chaves Golden</li>
+            <li>15 chaves Iron</li>
+          </ul>
+
+          <div class="action-buttons">
+            <button class="cart-button" onclick="addToCart('Pacote Completo de Chaves', 16.50, 'https://uploads.onecompiler.io/43u6y3sr6/43vr87vvw/Shimmering_Key.png')">
+              Adicionar ao Carrinho
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Título da seção Money -->
+      <h2 class="section-title">Pacotes de Money</h2>
+      <div class="products-container">
+        <!-- PACOTE MONEY 2450 -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Money 2450</h2>
+            <img
+              src="https://uploads.onecompiler.io/43u6y3sr6/43vr87vvw/eb053128ad57e52a14507ebe9ca0112e8cb285d7r1-256-256_hq.gif"
+              alt="Money"
+              class="material-icon"
+            />
+          </div>
+          <p class="price">R$ 2,85</p>
+          <ul class="benefits">
+            <li>2450 de money</li>
+            <li>Para uso no /loja</li>
+          </ul>
+
+          <div class="action-buttons">
+            <button class="cart-button" onclick="addToCart('Money 2450', 2.85, 'https://uploads.onecompiler.io/43u6y3sr6/43vr87vvw/eb053128ad57e52a14507ebe9ca0112e8cb285d7r1-256-256_hq.gif')">
+              Adicionar ao Carrinho
+            </button>
+          </div>
+        </div>
+
+        <!-- PACOTE MONEY 4530 -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Money 4530</h2>
+            <img
+              src="https://uploads.onecompiler.io/43u6y3sr6/43vr87vvw/eb053128ad57e52a14507ebe9ca0112e8cb285d7r1-256-256_hq.gif"
+              alt="Money"
+              class="material-icon"
+            />
+          </div>
+          <p class="price">R$ 7,50</p>
+          <ul class="benefits">
+            <li>4530 de money</li>
+            <li>Para uso no /loja</li>
+          </ul>
+
+          <div class="action-buttons">
+            <button class="cart-button" onclick="addToCart('Money 4530', 7.50, 'https://uploads.onecompiler.io/43u6y3sr6/43vr87vvw/eb053128ad57e52a14507ebe9ca0112e8cb285d7r1-256-256_hq.gif')">
+              Adicionar ao Carrinho
+            </button>
+          </div>
+        </div>
+
+        <!-- PACOTE MONEY 6125 -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Money 6125</h2>
+            <img
+              src="https://uploads.onecompiler.io/43u6y3sr6/43vr87vvw/eb053128ad57e52a14507ebe9ca0112e8cb285d7r1-256-256_hq.gif"
+              alt="Money"
+              class="material-icon"
+            />
+          </div>
+          <p class="price">R$ 12,50</p>
+          <ul class="benefits">
+            <li>6125 de money</li>
+            <li>Para uso no /loja</li>
+          </ul>
+
+          <div class="action-buttons">
+            <button class="cart-button" onclick="addToCart('Money 6125', 12.50, 'https://uploads.onecompiler.io/43u6y3sr6/43vr87vvw/eb053128ad57e52a14507ebe9ca0112e8cb285d7r1-256-256_hq.gif')">
+              Adicionar ao Carrinho
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Checkout overlay (full-screen) -->
+    <div id="checkoutOverlay" class="checkout-overlay" aria-hidden="true" role="dialog" aria-label="Carrinho de Compras">
+      <div class="checkout-panel" role="document">
+        <div class="checkout-header">
+          <h2 class="checkout-title">🛒 Finalizar Compra</h2>
+          <div style="display:flex; gap:12px; align-items:center;">
+            <button class="close-checkout" onclick="closeCheckout()">Fechar</button>
+          </div>
+        </div>
+
+        <div class="checkout-body">
+          <!-- Left: steps, customer info and items -->
+          <div>
+            <div class="checkout-steps" aria-hidden="false">
+              <div class="progress-bar" id="progress-bar"></div>
+              <div class="step active" id="step-1"><div class="step-number">1</div><div class="step-text">Carrinho</div></div>
+              <div class="step" id="step-2"><div class="step-number">2</div><div class="step-text">Pagamento</div></div>
+              <div class="step" id="step-3"><div class="step-number">3</div><div class="step-text">Confirmação</div></div>
+            </div>
+
+            <!-- Steps content -->
+            <div id="step-content-1" class="step-content active">
+              <div class="customer-info" style="background:#f8f9fa; padding:12px; border-radius:8px; margin-bottom:12px;">
+                <h3 style="margin:0 0 8px; color:#2c3e50;">👤 Informações do Cliente</h3>
+                <p class="muted" style="margin:0 0 8px;">Informe seu nome de usuário no Minecraft para identificarmos sua compra:</p>
+                <input id="customer-name" class="customer-input" type="text" placeholder="Seu nome de usuário no Minecraft" oninput="validateCustomerName()" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd;">
+                <p id="name-validation" class="muted" style="color:#d32f2f; display:none; margin-top:6px; font-size:.95rem;">Por favor, informe seu nome de usuário.</p>
+              </div>
+
+              <div class="checkout-items-container" aria-live="polite">
+                <div class="checkout-items-header">
+                  <span>Produto</span>
+                  <span>Valor</span>
+                </div>
+                <div id="checkout-items"></div>
+              </div>
+
+              <div class="navigation-buttons" style="margin-top:12px;">
+                <button class="btn btn-prev" disabled>← Voltar</button>
+                <button class="btn btn-next" id="next-step-1" onclick="validateAndProceed()">Pagamento →</button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div id="step-content-2" class="step-content" style="display:none;">
+              <div class="payment-info">
+                <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+                  <div class="payment-icon" style="font-size:1.6rem;">💳</div>
+                  <h3 style="margin:0; color:#1b5e20;">Pagamento via PIX</h3>
+                </div>
+
+                <div class="payment-details">
+                  <div class="detail-row"><span class="detail-label">Chave PIX:</span><span class="detail-value">redelendaria001@gmail.com</span></div>
+                  <div class="detail-row"><span class="detail-label">Banco:</span><span class="detail-value">Nubank</span></div>
+                  <div class="detail-row"><span class="detail-label">Nome:</span><span class="detail-value">Gabriel Angelo Amorim</span></div>
+                  <div class="detail-row"><span class="detail-label">Valor:</span><span class="detail-value" id="payment-amount">R$ 0,00</span></div>
+                </div>
+
+                <div class="payment-instructions">
+                  <h4 class="instructions-title" style="margin:0 0 8px;">📋 Instruções para pagamento:</h4>
+                  <ol class="instructions-list">
+                    <li>Abra o app do seu banco</li>
+                    <li>Selecione a opção PIX</li>
+                    <li>Escaneie o QR Code ou copie a chave PIX</li>
+                    <li>Confirme o pagamento</li>
+                    <li>Envie o comprovante abaixo</li>
+                  </ol>
+                </div>
+
+                <div class="receipt-upload">
+                  <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;"><div style="font-size:1.4rem;">📤</div><h3 style="margin:0; color:#1b5e20;">Enviar Comprovante</h3></div>
+                  <div id="upload-area" class="upload-area" aria-label="Área de upload do comprovante">
+                    <div style="font-size:2.2rem;">📁</div>
+                    <p style="margin:8px 0 4px;">Clique aqui ou arraste o comprovante</p>
+                    <p style="margin:0;"><small>Formatos: JPG, PNG, PDF (até 5MB)</small></p>
+                    <div id="file-name" style="margin-top:8px; font-weight:600; color:#2e7d32;"></div>
+                    <img id="file-preview" class="file-preview" style="display:none;">
+                  </div>
+                  <input id="file-input" type="file" accept=".jpg,.jpeg,.png,.pdf" style="display:none;">
+                  <button id="discord-button" class="discord-button" disabled style="margin-top:10px;">📤 Enviar Comprovante para o Discord</button>
+                  <div id="success-message" class="success-message" style="margin-top:8px;">✅ Comprovante enviado com sucesso! Aguarde a confirmação.</div>
+                </div>
+
+
+                <div class="navigation-buttons" style="margin-top:12px;">
+                  <button class="btn btn-prev" id="prev-step-2" onclick="prevStep(2)">← Voltar ao Carrinho</button>
+                  <button class="btn btn-next" id="next-step-2" disabled>Confirmação →</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div id="step-content-3" class="step-content" style="display:none;">
+              <div class="confirmation-content" style="text-align:left;">
+                <div style="font-size:38px;color:#4caf50;">✅</div>
+                <h2>Pagamento Confirmado!</h2>
+                <div class="confirmation-message"><p>Seu pagamento foi processado com sucesso. Seus itens serão entregues em até 30 minutos.</p></div>
+
+                <div class="order-details" style="background:#f8f9fa;padding:12px;border-radius:8px;margin-top:10px;">
+                  <h3 style="margin:0 0 8px;">Detalhes do Pedido</h3>
+                  <p><strong>Número do Pedido:</strong> #MC2024059</p>
+                  <p><strong>Data:</strong> <span id="order-date"></span></p>
+                  <p><strong>Cliente:</strong> <span id="order-customer"></span></p>
+                  <p><strong>Itens:</strong> <span id="order-items"></span></p>
+                  <p><strong>Valor Total:</strong> <span id="order-total"></span></p>
+                  <p><strong>Status:</strong> <span style="color:#4caf50;">Pagamento Aprovado</span></p>
+                </div>
+              </div>
+
+              <div class="navigation-buttons" style="margin-top:12px;">
+                <button class="btn btn-prev" id="prev-step-3" onclick="prevStep(3)">← Voltar ao Pagamento</button>
+                <button class="btn btn-next" id="finalize-order" onclick="resetCheckout()">Finalizar 🏠</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: summary panel -->
+          <aside class="checkout-summary" aria-label="Resumo do pedido">
+            <div class="summary-card">
+              <h3>📦 Resumo do Pedido</h3>
+              <div class="summary-item"><span>Itens:</span><span id="items-count">0</span></div>
+              <div class="summary-item"><span>Subtotal:</span><span id="subtotal-amount">R$ 0,00</span></div>
+              <div class="summary-item"><span>Desconto:</span><span>R$ 0,00</span></div>
+              <div class="summary-total"><span>Total:</span><span class="total-amount" id="checkout-total">R$ 0,00</span></div>
+            </div>
+
+            <div class="summary-card">
+              <h3>⏰ Processamento</h3>
+              <p style="margin:.2rem 0 .8rem;">Seus itens serão entregues automaticamente em até 30 minutos após a confirmação do pagamento.</p>
+              <div class="summary-item"><span>Status:</span><span style="color:#f39c12;">Aguardando pagamento</span></div>
+            </div>
+
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal para detalhes -->
+    <div id="detailsModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <h3 class="modal-title" id="modalTitle">Detalhes do VIP</h3>
+        <ul class="benefits" id="modalBenefits">
+          <!-- Conteúdo será preenchido via JavaScript -->
+        </ul>
+      </div>
+    </div>
+
+    <!-- Modal para detalhes do Fly -->
+    <div id="flyDetailsModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeFlyModal()">&times;</span>
+        <h3 class="modal-title" id="flyModalTitle">Detalhes do Fly</h3>
+        <ul class="benefits" id="flyModalBenefits">
+          <!-- Conteúdo será preenchido via JavaScript -->
+        </ul>
+      </div>
+    </div>
+
+    <!-- Modal para item adicionado ao carrinho -->
+    <div id="addedToCartModal" class="added-to-cart-modal">
+      <div class="added-to-cart-content">
+        <h3 id="addedToCartMessage">🎉 Item adicionado com sucesso!</h3>
+        <p>
+          Seu item foi adicionado ao carrinho. Continue comprando ou finalize
+          seu pedido.
+        </p>
+        <button class="ok-button" onclick="closeAddedToCartModal()">
+          Ok, entendi
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal para carrinho vazio -->
+    <div id="emptyCartModal" class="empty-cart-modal">
+      <div class="empty-cart-content">
+        <h3>🛒 Seu carrinho está vazio</h3>
+        <p>Adicione itens ao carrinho antes de finalizar a compra.</p>
+        <button class="ok-button" onclick="closeEmptyCartModal()">
+          Ok, entendi
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal de confirmação de envio -->
+    <div id="confirmationModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeConfirmationModal()">&times;</span>
+        <h3 class="modal-title">✅ Comprovante Enviado!</h3>
+        <p>Seu comprovante foi enviado com sucesso para nosso Discord.</p>
+        <p>Em breve entraremos em contato para confirmar seu pagamento e ativar seus benefícios.</p>
+        <button class="ok-button" onclick="closeConfirmationModal()">
+          Entendido
+        </button>
+      </div>
+    </div>
+
+    <footer>© 2025 Servidor Minecraft | Todos os direitos reservados.</footer>
+
+    <script>
+      let currentStep = 1;
+      const totalSteps = 3;
+      let cartItems = [];
+      let cartCount = 0;
+      let selectedFile = null;
+
+      // URL do webhook do Discord
+      const DISCORD_WEBHOOK_URL =
+        "https://discordapp.com/api/webhooks/1414048712136724612/l2Zg-K6Q6sldFb2CYMeVqIm7g8liN1bMXafOmzKSgMmB94zEzZ8rjG26CTwp3QmxWwGT";
+
+      // Mapeamento de produtos para imagens
+      const productImages = {
+        'VIP Iron':
+          'https://uploads.onecompiler.io/43u6y3sr6/43udm7xq9/SkyBlock_items_enchanted_iron_ingot.gif',
+        'VIP Gold':
+          'https://uploads.onecompiler.io/43u6y3sr6/43ud868ze/Gold_Brick.webp',
+        'VIP Diamond':
+          'https://uploads.onecompiler.io/43u6y3sr6/43ud7rr2s/minecraft-diamante.gif',
+        'Fly 3 Dias':
+          'https://uploads.onecompiler.io/43u6y3sr6/43ug8m72j/SkyBlock_items_enchanted_feather.gif',
+        'Fly 1 Semana':
+          'https://uploads.onecompiler.io/43u6y3sr6/43ug8m72j/SkyBlock_items_enchanted_feather.gif',
+        'Fly 1 Mês':
+          'https://uploads.onecompiler.io/43u6y3sr6/43ug8m72j/SkyBlock_items_enchanted_feather.gif',
+        'Fly Permanente':
+          'https://uploads.onecompiler.io/43u6y3sr6/43ug8m72j/120px-Fancy_Feather_(inventory)_MCE.webp',
+        'Pacote Golden e Iron':
+          'https://static.wikia.nocookie.net/minecraft/images/0/0c/Gold_Key_JE1.png',
+        'Pacote Mística e Diamond':
+          'https://static.wikia.nocookie.net/minecraft/images/5/5a/Diamond_Key_JE1.png',
+        'Pacote Básico de Chaves':
+          'https://uploads.onecompiler.io/43u6y3sr6/43vr87vvw/Crate_key_legendary.webp',
+        'Pacote Completo de Chaves':
+          'https://uploads.onecompiler.io/43u6y3sr6/43vr87vvw/Shimmering_Key.png',
+        'Money 2450':
+          'https://uploads.onecompiler.io/43u6y3sr6/43vr87vvw/eb053128ad57e52a14507ebe9ca0112e8cb285d7r1-256-256_hq.gif',
+        'Money 4530':
+          'https://uploads.onecompiler.io/43u6y3sr6/43vr87vvw/eb053128ad57e52a14507ebe9ca0112e8cb285d7r1-256-256_hq.gif',
+        'Money 6125':
+          'https://uploads.onecompiler.io/43u6y3sr6/43vr87vvw/eb053128ad57e52a14507ebe9ca0112e8cb285d7r1-256-256_hq.gif'
+      };
+
+      // Menu mobile toggle
+      const menuToggle = document.getElementById('menuToggle');
+      const mainNav = document.getElementById('mainNav');
+      const overlay = document.getElementById('overlay');
+      const wikiButton = document.getElementById('wiki-button');
+
+      function toggleMenu() {
+        menuToggle.classList.toggle('active');
+        mainNav.classList.toggle('active');
+        overlay.classList.toggle('active');
+        document.body.style.overflow = mainNav.classList.contains('active') ? 'hidden' : '';
+      }
+
+      if (menuToggle) {
+        menuToggle.addEventListener('click', toggleMenu);
+      }
+
+      if (overlay) {
+        overlay.addEventListener('click', toggleMenu);
+      }
+
+      // Fechar menu ao clicar em um link
+      const navLinks = document.querySelectorAll('nav a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth <= 768) {
+            toggleMenu();
+          }
+        });
+      });
+
+      // Botão Wiki - placeholder para funcionalidade futura
+      if (wikiButton) {
+        wikiButton.addEventListener('click', (e) => {
+          e.preventDefault();
+          alert('A funcionalidade Wiki estará disponível em breve!');
+        });
+      }
+
+      // Função para abrir o checkout em tela cheia
+      function openCheckout() {
+        if (cartCount === 0) {
+          showEmptyCartModal();
+          return;
+        }
+
+        document.getElementById('checkoutOverlay').style.display = 'flex';
+        document.getElementById('checkoutOverlay').setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        // Atualizar itens do checkout
+        updateCheckoutItems();
+
+        // Resetar para a primeira etapa
+        currentStep = 1;
+        updateProgressBar();
+      }
+
+      // Função para fechar o checkout
+      function closeCheckout() {
+        document.getElementById('checkoutOverlay').style.display = 'none';
+        document.getElementById('checkoutOverlay').setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      // Função para resetar completamente o checkout
+      function resetCheckout() {
+        // Limpar carrinho
+        cartItems = [];
+        cartCount = 0;
+
+        // Atualizar contador do carrinho
+        document.getElementById('cartCount').textContent = '0';
+
+        // Limpar comprovante
+        selectedFile = null;
+        document.getElementById('file-name').textContent = '';
+        document.getElementById('file-preview').style.display = 'none';
+        document.getElementById('file-input').value = '';
+        document.getElementById('success-message').style.display = 'none';
+
+        // Resetar botão do Discord
+        const discordButton = document.getElementById('discord-button');
+        discordButton.disabled = true;
+        discordButton.innerHTML = '📤 Enviar Comprovante para o Discord';
+
+        // Resetar nome do cliente
+        document.getElementById('customer-name').value = '';
+
+        // Resetar etapas do checkout
+        currentStep = 1;
+        updateProgressBar();
+
+        // Fechar checkout
+        closeCheckout();
+      }
+
+      // Configuração do upload de arquivo
+      const uploadArea = document.getElementById('upload-area');
+      const fileInput = document.getElementById('file-input');
+      const fileName = document.getElementById('file-name');
+      const discordButton = document.getElementById('discord-button');
+
+      if (uploadArea) {
+        uploadArea.addEventListener('click', () => {
+          fileInput.click();
+        });
+
+        uploadArea.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+          uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+          e.preventDefault();
+          uploadArea.classList.remove('dragover');
+
+          if (e.dataTransfer.files.length) {
+            handleFileSelection(e.dataTransfer.files[0]);
+          }
+        });
+      }
+
+      if (fileInput) {
+        fileInput.addEventListener('change', (e) => {
+          if (e.target.files.length) {
+            handleFileSelection(e.target.files[0]);
+          }
+        });
+      }
+
+      function handleFileSelection(file) {
+        // Verificar tipo e tamanho do arquivo
+        const validTypes = ['image/jpeg', 'image/png', 'application/pdf'];
+        const maxSize = 5 * 1024 * 1024; // 5MB
+
+        if (!validTypes.includes(file.type)) {
+          alert('Por favor, selecione um arquivo JPG, PNG или PDF.');
+          return;
+        }
+
+        if (file.size > maxSize) {
+          alert('O arquivo é muito grande. O tamanho máximo permitido é 5MB.');
+          return;
+        }
+
+        selectedFile = file;
+        fileName.textContent = `Arquivo: ${file.name}`;
+        discordButton.disabled = false;
+
+        // Mostrar preview se for imagem
+        if (file.type.includes('image')) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            const preview = document.getElementById('file-preview');
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+          };
+          reader.readAsDataURL(file);
+        } else {
+          document.getElementById('file-preview').style.display = 'none';
+        }
+      }
+
+      // Função para enviar para o Discord
+      async function sendToDiscordWebhook(message, file) {
+        try {
+          // Criar FormData para enviar tanto a mensagem quanto o arquivo
+          const formData = new FormData();
+
+          // Criar payload para o Discord
+          const payload = {
+            content: message,
+            username: "Loja Minecraft - Notificações",
+            avatar_url:
+              "https://uploads.onecompiler.io/43u6y3sr6/43u9uzbzh/Logo%20servidor%20minecraft%20melhor.png",
+            embeds: [{
+              title: "Nova Compra Realizada!",
+              color: 5814783, // Cor roxa em decimal
+              timestamp: new Date().toISOString(),
+              fields: [{
+                  name: "Valor Total",
+                  value: `R$ ${cartItems.reduce((sum, item) => sum + item.price, 0).toFixed(2)}`,
+                  inline: true
+                },
+                {
+                  name: "Quantidade de Itens",
+                  value: cartItems.length.toString(),
+                  inline: true
+                }
+              ]
+            }]
+          };
+
+          formData.append("payload_json", JSON.stringify(payload));
+
+          // Se houver um arquivo, adicioná-lo ao FormData
+          if (file) {
+            formData.append("file", file);
+          }
+
+          // Enviar para o webhook do Discord
+          const response = await fetch(DISCORD_WEBHOOK_URL, {
+            method: "POST",
+            body: formData
+          });
+
+          if (response.ok) {
+            console.log("Mensagem enviada com sucesso para o Discord!");
+            return true;
+          } else {
+            console.error("Erro ao enviar mensagem para o Discord:", response.status);
+            return false;
+          }
+        } catch (error) {
+          console.error("Erro ao enviar para o Discord:", error);
+          return false;
+        }
+      }
+
+      // Modificar a função de clique do botão do Discord
+      if (discordButton) {
+        discordButton.addEventListener('click', async function() {
+          if (!selectedFile) return;
+
+          // Simular processo de upload
+          discordButton.disabled = true;
+          discordButton.innerHTML = '<span>⏳</span> Enviando...';
+
+          // Gerar detalhes do pedido
+          const orderDetails = generateOrderDetails();
+
+          // Enviar para o Discord
+          const success = await sendToDiscordWebhook(orderDetails, selectedFile);
+
+          if (success) {
+            // Mostrar mensagem de sucesso
+            document.getElementById('success-message').style.display = 'block';
+            discordButton.innerHTML = '<span>✅</span> Enviado com Sucesso!';
+
+            // Habilitar próxima etapa após envio bem-sucedido
+            document.getElementById('next-step-2').disabled = false;
+          } else {
+            // Mostrar mensagem de erro
+            alert('Erro ao enviar comprovante. Tente novamente.');
+            discordButton.innerHTML = '<span>📤</span> Enviar Comprovante para o Discord';
+            discordButton.disabled = false;
+          }
+        });
+      }
+
+      function showConfirmationModal() {
+        const modal = document.getElementById('confirmationModal');
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeConfirmationModal() {
+        const modal = document.getElementById('confirmationModal');
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+
+      // Dados dos benefícios
+      const benefitsData = {
+        iron: [
+          "Acesso a /kit iron",
+          "Prefixo personalizado",
+          "Slot reservado",
+          "Sem acesso VIP"
+        ],
+        gold: [
+          "Acesso a /kit gold",
+          "Prefixo dourado",
+          "Slot reservado",
+          "Acesso VIP no Discord"
+        ],
+        diamond: [
+          "Acesso a /kit diamond",
+          "Prefixo exclusivo animado",
+          "Slot reservado",
+          "VIP + Itens mensais exclusivos"
+        ]
+      };
+
+      // Dados dos benefícios do Fly
+      const flyBenefitsData = {
+        '3dias': [
+          "Habilidade de voar por 3 dias",
+          "Acesso a todas as áreas com fly",
+          "Sem restrições de uso",
+          "Ativação imediata após compra"
+        ],
+        '1semana': [
+          "Habilidade de voar por 7 dias",
+          "Acesso a todas as áreas com fly",
+          "Sem restrições de uso",
+          "Ativação imediata após compra"
+        ],
+        '1mes': [
+          "Habilidade de voar por 30 dias",
+          "Acesso a todas as áreas com fly",
+          "Sem restrições de uso",
+          "Ativação imediata após compra"
+        ],
+        'permanente': [
+          "Habilidade de voar permanentemente",
+          "Acesso a todas as áreas com fly",
+          "Sem restrições de uso",
+          "Ativação imediata após compra"
+        ]
+      };
+
+      // Função para mostrar detalhes
+      function showDetails(plan) {
+        const modal = document.getElementById('detailsModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBenefits = document.getElementById('modalBenefits');
+
+        // Definir título
+        const planNames = {
+          'iron': 'VIP Iron',
+          'gold': 'VIP Gold',
+          'diamond': 'VIP Diamond'
+        };
+        modalTitle.textContent = `Detalhes do ${planNames[plan]}`;
+
+        // Limpar benefícios anteriores
+        modalBenefits.innerHTML = '';
+
+        // Adicionar benefícios
+        benefitsData[plan].forEach(benefit => {
+          const li = document.createElement('li');
+
+          // Verificar se é um benefício negativo
+          if (benefit.includes("Sem acesso")) {
+            li.innerHTML = benefit;
+            li.style.color = '#d32f2f';
+          } else {
+            li.innerHTML = benefit;
+          }
+
+          modalBenefits.appendChild(li);
+        });
+
+        // Mostrar modal
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+
+      // Função para mostrar detalhes do Fly
+      function showFlyDetails(plan) {
+        const modal = document.getElementById('flyDetailsModal');
+        const modalTitle = document.getElementById('flyModalTitle');
+        const modalBenefits = document.getElementById('flyModalBenefits');
+
+        // Definir título
+        const planNames = {
+          '3dias': 'Fly 3 Dias',
+          '1semana': 'Fly 1 Semana',
+          '1mes': 'Fly 1 Mês',
+          'permanente': 'Fly Permanente'
+        };
+        modalTitle.textContent = `Detalhes do ${planNames[plan]}`;
+
+        // Limpar benefícios anteriores
+        modalBenefits.innerHTML = '';
+
+        // Adicionar benefícios
+        flyBenefitsData[plan].forEach(benefit => {
+          const li = document.createElement('li');
+          li.innerHTML = benefit;
+          modalBenefits.appendChild(li);
+        });
+
+        // Mostrar modal
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+
+      // Função para fechar modal
+      function closeModal() {
+        const modal = document.getElementById('detailsModal');
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+
+      // Função para fechar modal do Fly
+      function closeFlyModal() {
+        const modal = document.getElementById('flyDetailsModal');
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+
+      // Fechar modal ao clicar fora dele
+      window.addEventListener('click', function(event) {
+        const modal = document.getElementById('detailsModal');
+        const flyModal = document.getElementById('flyDetailsModal');
+        const addedToCartModal = document.getElementById('addedToCartModal');
+        const emptyCartModal = document.getElementById('emptyCartModal');
+        const confirmationModal = document.getElementById('confirmationModal');
+
+        if (event.target === modal) {
+          closeModal();
+        }
+
+        if (event.target === flyModal) {
+          closeFlyModal();
+        }
+
+        if (event.target === addedToCartModal) {
+          closeAddedToCartModal();
+        }
+
+        if (event.target === emptyCartModal) {
+          closeEmptyCartModal();
+        }
+
+        if (event.target === confirmationModal) {
+          closeConfirmationModal();
+        }
+      });
+
+      // Função para adicionar ao carrinho
+      function addToCart(plan, price, imageUrl) {
+        // Adicionar item ao carrinho
+        cartItems.push({
+          plan,
+          price,
+          imageUrl
+        });
+        cartCount++;
+
+        // Atualizar contador do carrinho
+        document.getElementById('cartCount').textContent = cartCount;
+
+        // Mostrar mensagem personalizada
+        showAddedToCartModal(plan);
+      }
+
+      // Função para remover item do carrinho
+      function removeFromCart(index) {
+        // Remover item do array
+        cartItems.splice(index, 1);
+        cartCount--;
+
+        // Atualizar contador do carrinho
+        document.getElementById('cartCount').textContent = cartCount;
+
+        // Atualizar a exibição do carrinho
+        updateCheckoutItems();
+
+        // Se o carrinho estiver vazio, fechar o checkout
+        if (cartCount === 0) {
+          closeCheckout();
+        }
+      }
+
+      // Função para mostrar mensagem de item adicionado
+      function showAddedToCartModal(plan) {
+        const modal = document.getElementById('addedToCartModal');
+        const message = document.getElementById('addedToCartMessage');
+
+        // Definir mensagem personalizada
+        message.textContent = `🎉 ${plan} adicionado ao carrinho!`;
+
+        // Mostrar modal
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+
+      // Função para fechar mensagem de item adicionado
+      function closeAddedToCartModal() {
+        const modal = document.getElementById('addedToCartModal');
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+
+      // Função para mostrar mensagem de carrinho vazio
+      function showEmptyCartModal() {
+        const modal = document.getElementById('emptyCartModal');
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+
+      // Função para fechar mensagem de carrinho vazio
+      function closeEmptyCartModal() {
+        const modal = document.getElementById('emptyCartModal');
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+      }
+
+      // Função para validar o nome do cliente
+      function validateCustomerName() {
+        const customerName = document.getElementById('customer-name').value.trim();
+        const validationMessage = document.getElementById('name-validation');
+
+        if (customerName === '') {
+          validationMessage.style.display = 'block';
+          return false;
+        } else {
+          validationMessage.style.display = 'none';
+          return true;
+        }
+      }
+
+      // Função para validar e prosseguir para a próxima etapa
+      function validateAndProceed() {
+        if (validateCustomerName()) {
+          nextStep(1);
+        } else {
+          // Rolando para o topo para mostrar a mensagem de erro
+          document.getElementById('customer-name').scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      }
+
+      // Função para atualizar os itens do carrinho
+      function updateCheckoutItems() {
+        const checkoutItems = document.getElementById('checkout-items');
+        checkoutItems.innerHTML = '';
+
+        if (cartItems.length === 0) {
+          checkoutItems.innerHTML = `
+            <div style="text-align: center; padding: 40px; color: #666;">
+              <h3>Seu carrinho está vazio</h3>
+              <p>Adicione itens ao carrinho para continuar</p>
+            </div>
+          `;
+          return;
+        }
+
+        cartItems.forEach((item, index) => {
+          const itemElement = document.createElement('div');
+          itemElement.className = 'checkout-item';
+
+          // Usar a imagem específica do item
+          const iconSrc = item.imageUrl || productImages[item.plan] ||
+            'https://uploads.onecompiler.io/43u6y3sr6/43ud7rr2s/minecraft-diamante.gif';
+
+          itemElement.innerHTML = `
+            <div class="item-info">
+              <img src="${iconSrc}" alt="${item.plan}" class="item-icon">
+              <div class="item-name">${item.plan}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="item-price">R$ ${item.price.toFixed(2)}</div>
+              <button class="remove-item-button" onclick="removeFromCart(${index})">❌ Remover</button>
+            </div>
+          `;
+
+          checkoutItems.appendChild(itemElement);
+        });
+
+        updateOrderSummary();
+      }
+
+      // Função para atualizar o resumo do pedido
+      function updateOrderSummary() {
+        const itemsCount = document.getElementById('items-count');
+        const subtotalAmount = document.getElementById('subtotal-amount');
+        const paymentAmount = document.getElementById('payment-amount');
+        const totalAmount = document.getElementById('checkout-total');
+
+        const total = cartItems.reduce((sum, item) => sum + item.price, 0);
+
+        itemsCount.textContent = cartItems.length;
+        subtotalAmount.textContent = `R$ ${total.toFixed(2)}`;
+        paymentAmount.textContent = `R$ ${total.toFixed(2)}`;
+        totalAmount.textContent = `R$ ${total.toFixed(2)}`;
+
+        // Atualizar também os detalhes do pedido na etapa de confirmação
+        const customerName = document.getElementById('customer-name').value.trim();
+        document.getElementById('order-customer').textContent = customerName ||
+          'Não informado';
+        document.getElementById('order-items').textContent = cartItems.map(item => item.plan).join(', ');
+        document.getElementById('order-total').textContent = `R$ ${total.toFixed(2)}`;
+        document.getElementById('order-date').textContent = new Date().toLocaleDateString('pt-BR');
+      }
+
+      function generateOrderDetails() {
+        const customerName = document.getElementById('customer-name').value.trim();
+
+        let details = "**NOVA COMPRA REALIZADA**\n\n";
+        details += `**Cliente:** ${customerName || 'Não informado'}\n\n`;
+        details += "**Itens comprados:**\n";
+
+        cartItems.forEach(item => {
+          details += `- ${item.plan}: R$ ${item.price.toFixed(2)}\n`;
+        });
+
+        const total = cartItems.reduce((sum, item) => sum + item.price, 0);
+        details += `\n**Total: R$ ${total.toFixed(2)}**\n`;
+        details += `\n**Data:** ${new Date().toLocaleString('pt-BR')}\n`;
+
+        return details;
+      }
+
+      // Função para atualizar a barra de progresso
+      function updateProgressBar() {
+        const progressBar = document.getElementById('progress-bar');
+        const progressPercentage = ((currentStep - 1) / (totalSteps - 1)) * 100;
+
+        progressBar.style.width = `${progressPercentage}%`;
+
+        // Atualizar as etapas
+        for (let i = 1; i <= totalSteps; i++) {
+          const step = document.getElementById(`step-${i}`);
+          if (i < currentStep) {
+            step.classList.add('completed');
+            step.classList.remove('active');
+          } else if (i === currentStep) {
+            step.classList.add('active');
+            step.classList.remove('completed');
+          } else {
+            step.classList.remove('active', 'completed');
+          }
+        }
+
+        // Atualizar o conteúdo visível
+        document.querySelectorAll('.step-content').forEach((content, index) {
+          if (index + 1 === currentStep) {
+            content.style.display = 'block';
+          } else {
+            content.style.display = 'none';
+          }
+        });
+      }
+
+      // Função para avançar para a próxima etapa
+      function nextStep(step) {
+        if (step < totalSteps) {
+          currentStep = step + 1;
+          updateProgressBar();
+        }
+      }
+
+      // Função para voltar para a etapa anterior
+      function prevStep(step) {
+        if (step > 1) {
+          currentStep = step - 1;
+          updateProgressBar();
+        }
+      }
+
+      // Função para simular o pagamento via PIX
+      function simulatePayment() {
+        // Simular um atraso no processamento do pagamento
+        const simulateBtn = document.querySelector('.simulate-btn');
+        simulateBtn.innerHTML = '<span>⏳</span> Processando pagamento...';
+        simulateBtn.disabled = true;
+
+        // Simular tempo de processamento
+        setTimeout(() => {
+          // Habilitar o botão de próxima etapa
+          document.getElementById('next-step-2').disabled = false;
+
+          // Atualizar a interface
+          simulateBtn.innerHTML = '<span>✅</span> Pagamento Simulado!';
+          simulateBtn.style.background = '#4caf50';
+
+          // Avançar automaticamente após 2 segundos
+          setTimeout(() => {
+            nextStep(2);
+          }, 2000);
+        }, 2000);
+      }
+
+      // Scroll suave para a seção de produtos
+      document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+
+      // Inicializar eventos quando a página carregar
+      document.addEventListener('DOMContentLoaded', function() {
+        // Atualizar contador do carrinho
+        document.getElementById('cartCount').textContent = cartCount;
+
+        // Adicionar evento de clique para o ícone do carrinho
+        const cartIcon = document.querySelector('.cart-icon');
+        if (cartIcon) {
+          cartIcon.addEventListener('click', openCheckout);
+        }
+
+        // Adicionar evento de clique para o botão de fechar checkout
+        const closeCheckoutBtn = document.querySelector('.close-checkout');
+        if (closeCheckoutBtn) {
+          closeCheckoutBtn.addEventListener('click', closeCheckout);
+        }
+
+        // Adicionar eventos de clique para os botões de navegação do checkout
+        const nextStep1Btn = document.getElementById('next-step-1');
+        if (nextStep1Btn) {
+          nextStep1Btn.addEventListener('click', function() {
+            // Valida o nome do cliente antes de prosseguir
+            if (validateCustomerName()) {
+              nextStep(1);
+            }
+          });
+        }
+
+        const prevStep2Btn = document.getElementById('prev-step-2');
+        if (prevStep2Btn) {
+          prevStep2Btn.addEventListener('click', function() {
+            prevStep(2);
+          });
+        }
+
+        const nextStep2Btn = document.getElementById('next-step-2');
+        if (nextStep2Btn) {
+          nextStep2Btn.addEventListener('click', function() {
+            nextStep(2);
+          });
+        }
+
+        const prevStep3Btn = document.getElementById('prev-step-3');
+        if (prevStep3Btn) {
+          prevStep3Btn.addEventListener('click', function() {
+            prevStep(3);
+          });
+        }
+
+        const finalizeBtn = document.getElementById('finalize-order');
+        if (finalizeBtn) {
+          finalizeBtn.addEventListener('click', function() {
+            showConfirmationModal();
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
